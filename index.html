@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050a12">
+  <meta name="description" content="NEXUS CLOCK — painel de tempo holográfico.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>NEXUS CLOCK</title>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NEXUS CLOCK início"><span class="brand-mark">N</span><span>NEXUS<span class="brand-light">CLOCK</span><small>CHRONOS INTERFACE // 01</small></span></a>
+    <div class="system-status"><i></i> SYSTEM ONLINE <span id="dateLabel">--</span></div>
+  </header>
+  <main class="shell">
+    <aside class="rail">
+      <div class="rail-label">MODULES</div>
+      <button class="nav-button active" data-view="clock"><b>◷</b><span>Relógio</span></button>
+      <button class="nav-button" data-view="alarms"><b>◉</b><span>Alarmes</span></button>
+      <button class="nav-button" data-view="stopwatch"><b>◌</b><span>Cronômetro</span></button>
+      <button class="nav-button" data-view="timer"><b>⌛</b><span>Temporizador</span></button>
+      <div class="rail-foot"><span class="pulse"></span> LOCAL SYSTEM<br><small>BUILD 1.0.0</small></div>
+    </aside>
+    <section class="workspace">
+      <div class="section-head"><div><p class="eyebrow" id="eyebrow">TEMPORAL MONITORING / 01</p><h1 id="viewTitle">Central de tempo</h1></div><div class="live-tag"><span></span> AO VIVO</div></div>
+      <section class="view active" id="view-clock">
+        <div class="clock-layout">
+          <div class="orb-wrap">
+            <div class="orb-label top">NEXUS // CHRONOS</div>
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+            <div class="orbit-core"><div class="core-cross"></div><div class="core-time" id="mainTime">00:00:00</div><div class="core-date" id="mainDate">CARREGANDO DATA</div><div class="core-caption">PRECISION TIME SYSTEM</div></div>
+            <div class="orb-label bottom">SYNC STATUS <strong>STABLE</strong></div>
+          </div>
+          <div class="side-stats">
+            <article class="data-card"><span class="card-kicker">HORÁRIO LOCAL</span><strong id="sideTime">00:00:00</strong><small>FUSO HORÁRIO DO DISPOSITIVO</small></article>
+            <article class="data-card"><span class="card-kicker">DATA ATUAL</span><strong id="sideDate">--</strong><small id="dayName">--</small></article>
+            <article class="data-card"><span class="card-kicker">SISTEMA</span><strong class="stable">OPERACIONAL</strong><small>PRECISÃO DO RELÓGIO DO DISPOSITIVO</small></article>
+          </div>
+        </div>
+        <div class="bottom-strip"><span> <i></i> TEMPORAL CORE ACTIVE</span><span>LOCAL TIME SOURCE <b>DEVICE</b></span><span> NEXUS TECHNOLOGIES <b>2026</b></span></div>
+      </section>
+      <section class="view" id="view-alarms">
+        <div class="module-card"><div class="module-intro"><span class="card-kicker">WAKE UP PROTOCOL</span><h2>Central de alarmes</h2><p>Configure horários e acompanhe seus próximos alertas.</p></div>
+          <form id="alarmForm" class="control-row"><input id="alarmTime" type="time" required aria-label="Horário do alarme"><input id="alarmLabel" type="text" maxlength="32" placeholder="Nome do alarme (opcional)" aria-label="Nome do alarme"><button class="primary-btn" type="submit">＋ ADICIONAR</button></form>
+          <div id="alarmList" class="item-list"><div class="empty-state">Nenhum alarme configurado.</div></div>
+          <p class="hint">Os alarmes funcionam enquanto esta página estiver aberta. O navegador pode limitar alertas quando o app estiver fechado ou suspenso.</p>
+        </div>
+      </section>
+      <section class="view" id="view-stopwatch">
+        <div class="module-card centered-module"><span class="card-kicker">HIGH PRECISION COUNTER</span><h2>Cronômetro</h2><div class="digital-display" id="stopwatchDisplay">00:00:00<span>.00</span></div><div class="actions"><button class="primary-btn" id="swStart">INICIAR</button><button class="ghost-btn" id="swLap">VOLTAR</button><button class="ghost-btn" id="swReset">ZERAR</button></div><div class="lap-list" id="lapList"></div></div>
+      </section>
+      <section class="view" id="view-timer">
+        <div class="module-card centered-module"><span class="card-kicker">COUNTDOWN SEQUENCE</span><h2>Temporizador</h2><div class="timer-inputs"><label>HORAS<input id="timerHours" type="number" min="0" max="99" value="0"></label><label>MINUTOS<input id="timerMinutes" type="number" min="0" max="59" value="5"></label><label>SEGUNDOS<input id="timerSeconds" type="number" min="0" max="59" value="0"></label></div><div class="digital-display" id="timerDisplay">00:05:00</div><div class="actions"><button class="primary-btn" id="timerStart">INICIAR</button><button class="ghost-btn" id="timerReset">REINICIAR</button></div><p class="hint" id="timerStatus">PRONTO PARA INICIAR</p></div>
+      </section>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
